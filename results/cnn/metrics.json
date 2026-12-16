@@ -1,0 +1,16 @@
+{
+  "model": "cnn",
+  "accuracy": 0.9888888888888889,
+  "precision_macro": 0.9890244415404877,
+  "recall_macro": 0.9888888888888889,
+  "f1_macro": 0.988851417193253,
+  "test_samples": 2250,
+  "params": 423397,
+  "trainable_params": 422437,
+  "model_size_mb": 5.17,
+  "train_time_min": 22.6,
+  "inference_ms_per_image": 10.66,
+  "epochs_run": 10,
+  "img_size": 160,
+  "fine_tune_start": null
+}

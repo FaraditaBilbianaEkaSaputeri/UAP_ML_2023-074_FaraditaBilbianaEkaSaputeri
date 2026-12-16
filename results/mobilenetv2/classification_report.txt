@@ -1,0 +1,11 @@
+              precision    recall  f1-score   support
+
+     Arborio     0.9760    0.9933    0.9846       450
+     Basmati     1.0000    0.9867    0.9933       450
+      Ipsala     1.0000    1.0000    1.0000       450
+     Jasmine     0.9866    0.9800    0.9833       450
+   Karacadag     0.9933    0.9956    0.9945       450
+
+    accuracy                         0.9911      2250
+   macro avg     0.9912    0.9911    0.9911      2250
+weighted avg     0.9912    0.9911    0.9911      2250

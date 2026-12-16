@@ -1,0 +1,15 @@
+{
+  "model": "mobilenetv2",
+  "accuracy": 0.9911111111111112,
+  "precision_macro": 0.991181565851696,
+  "recall_macro": 0.9911111111111112,
+  "f1_macro": 0.991119658161496,
+  "test_samples": 2250,
+  "params": 2264389,
+  "trainable_params": 1938181,
+  "model_size_mb": 25.17,
+  "train_time_min": 15.8,
+  "inference_ms_per_image": 18.27,
+  "epochs_run": 17,
+  "img_size": 160
+}

@@ -1,0 +1,10 @@
+# Dataset (unduh ulang dari Kaggle, lihat README)
+data/
+logs/
+__pycache__/
+*.pyc
+.venv/
+.pdm-python
+.ipynb_checkpoints/
+.DS_Store
+models_v1/
