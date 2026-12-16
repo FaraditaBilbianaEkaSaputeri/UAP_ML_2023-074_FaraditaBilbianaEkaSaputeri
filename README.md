@@ -179,7 +179,7 @@ test tetap menjadi penilaian yang jujur.
   nol lebih sensitif terhadap inisialisasi dan *learning rate*, dan validasinya tetap fluktuatif.
   Karena itu konfigurasi D dipertahankan.
 
-Kurva setiap run disimpan di [`results/tuning/`](results/tuning).
+Kurva dan metrik setiap run disimpan di [`results/tuning/`](results/tuning): `mobilenetv2_baseline_*` = Run A, `mobilenetv2_v1_*` = Run B, `mobilenetv2_v2_*` = Run C, `cnn_v1_*` = Run D, `cnn_v2_*` = Run E.
 
 ---
 
