@@ -200,7 +200,7 @@ Kurva dan metrik setiap run disimpan di [`results/tuning/`](results/tuning): `mo
 ## 6. Langkah Instalasi
 
 ### Prasyarat
-- Python 3.10 – 3.12
+- Python 3.12
 - [PDM](https://pdm-project.org) (opsional, bisa juga memakai `pip`)
 
 ### a. Clone repository
@@ -228,7 +228,13 @@ pdm run app          # atau: streamlit run app.py
 ```
 Buka http://localhost:8501
 
-### d. (Opsional) Melatih ulang model dari awal
+### d. Notebook & test
+```bash
+pdm run notebook     # buka notebook dokumentasi (source_code/)
+pdm run test         # jalankan 8 test otomatis
+```
+
+### e. (Opsional) Melatih ulang model dari awal
 ```bash
 # 1. Unduh dataset dari Kaggle dan ekstrak ke data/raw/
 python -c "import kagglehub; kagglehub.dataset_download('muratkokludataset/rice-image-dataset', output_dir='data/raw')"
@@ -247,6 +253,8 @@ pdm run gradcam
 ## 7. Struktur Repository
 ```
 ├── app.py                    # Web app Streamlit
+├── source_code/
+│   └── UAP_Rice_Classification.ipynb  # Notebook: EDA, arsitektur, evaluasi, Grad-CAM, analisis kesalahan
 ├── src/
 │   ├── prepare_data.py       # Subset berimbang + split train/val/test
 │   ├── train.py              # Arsitektur, training, evaluasi kedua model
@@ -257,8 +265,10 @@ pdm run gradcam
 ├── models/                   # cnn.keras, mobilenetv2.keras
 ├── results/                  # metrik, kurva training, confusion matrix, perbandingan
 ├── samples/                  # contoh citra (data test) untuk demo
+├── tests/                    # Test otomatis (pytest): model, Grad-CAM, web app
 ├── requirements.txt          # dependensi deploy
-└── pyproject.toml            # konfigurasi PDM + script
+├── pyproject.toml            # konfigurasi PDM + script
+└── pdm.lock                  # versi dependensi terkunci (PDM)
 ```
 
 ---

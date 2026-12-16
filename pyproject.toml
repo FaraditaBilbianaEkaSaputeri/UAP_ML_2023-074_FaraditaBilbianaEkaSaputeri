@@ -3,7 +3,7 @@ name = "ricevision"
 version = "1.0.0"
 description = "Klasifikasi varietas beras (CNN Custom vs MobileNetV2) dengan Grad-CAM dan web app Streamlit"
 readme = "README.md"
-requires-python = ">=3.10,<3.13"
+requires-python = ">=3.12,<3.13"
 dependencies = [
     "streamlit==1.59.1",
     "tensorflow==2.21.0",
@@ -17,6 +17,9 @@ dependencies = [
     "kagglehub",
 ]
 
+[dependency-groups]
+dev = ["pytest", "jupyter", "ipykernel"]
+
 [tool.pdm]
 distribution = false
 
@@ -28,3 +31,5 @@ evaluate = "python src/evaluate.py"
 compare = "python src/compare.py"
 gradcam = "python src/gradcam_examples.py"
 app = "streamlit run app.py"
+test = "python -m pytest -q tests"
+notebook = "jupyter notebook source_code/UAP_Rice_Classification.ipynb"
