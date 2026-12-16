@@ -17,16 +17,16 @@ import streamlit as st
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parent
-sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / "src" / "streamlit_citra_uap"))
 from gradcam import TARGET_LAYERS, compute_gradcam, overlay_heatmap  # noqa: E402
 
 IMG_SIZE = 160
 CLASSES = ["Arborio", "Basmati", "Ipsala", "Jasmine", "Karacadag"]
-MODEL_FILES = {"cnn": ROOT / "models" / "cnn.keras",
-               "mobilenetv2": ROOT / "models" / "mobilenetv2.keras"}
+MODEL_FILES = {"cnn": ROOT / "model" / "cnn.keras",
+               "mobilenetv2": ROOT / "model" / "mobilenetv2.keras"}
 MODEL_LABELS = {"cnn": "CNN Custom", "mobilenetv2": "MobileNetV2"}
-SAMPLE_DIR = ROOT / "samples"
-RESULT_DIR = ROOT / "results"
+SAMPLE_DIR = ROOT / "assets" / "samples"
+RESULT_DIR = ROOT / "assets"
 LOW_CONF = 0.60
 
 RICE_INFO = {
@@ -264,7 +264,7 @@ with tab_perf:
                 st.code((RESULT_DIR / key / "classification_report.txt").read_text(),
                         language="text")
     else:
-        st.info("Hasil evaluasi belum tersedia. Jalankan `python src/train.py` terlebih dahulu.")
+        st.info("Hasil evaluasi belum tersedia. Jalankan `python source_code/train.py` terlebih dahulu.")
 
 # ----------------------------------------------------------------------------- tab: info
 with tab_info:

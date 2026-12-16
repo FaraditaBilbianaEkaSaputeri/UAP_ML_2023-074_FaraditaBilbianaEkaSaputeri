@@ -1,4 +1,25 @@
-# 🌾 RiceVision — Klasifikasi Varietas Beras dengan CNN & MobileNetV2 + Grad-CAM
+<div align="center">
+
+# 🌾 RiceVision
+### Deep Learning-Based Rice Variety Classification
+
+**Klasifikasi Varietas Beras (Arborio, Basmati, Ipsala, Jasmine, Karacadag)
+Menggunakan CNN dan MobileNetV2 dengan Visualisasi Grad-CAM**
+
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](_LINK_STREAMLIT_)
+![Python](https://img.shields.io/badge/python-3.12-blue?logo=python&logoColor=white)
+![TensorFlow](https://img.shields.io/badge/TensorFlow-2.21-orange?logo=tensorflow&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-1.59-FF4B4B?logo=streamlit&logoColor=white)
+
+![Accuracy](https://img.shields.io/badge/Accuracy-99.11%25-brightgreen)
+![Models](https://img.shields.io/badge/Models-2-blue)
+![Classes](https://img.shields.io/badge/Classes-5-purple)
+![Dataset](https://img.shields.io/badge/Dataset-15.000%20citra-yellow)
+![XAI](https://img.shields.io/badge/XAI-Grad--CAM-red)
+
+</div>
+
+---
 
 > **UAP Machine Learning 2026 — Laboratorium Informatika Universitas Muhammadiyah Malang**
 > Tema: **Agriculture** · Jenis data: **Image Data**
@@ -78,7 +99,7 @@ Input 160×160×3 → Rescaling ke [-1, 1]
 Grad-CAM menghitung gradien skor kelas prediksi terhadap *feature map* konvolusi terakhir,
 merata-ratakannya per channel sebagai bobot, lalu menjumlahkan *feature map* berbobot tersebut
 menjadi heatmap. Area merah menunjukkan bagian citra yang paling memengaruhi keputusan model.
-Implementasi: [`src/gradcam.py`](src/gradcam.py).
+Implementasi: [`src/streamlit_citra_uap/gradcam.py`](src/streamlit_citra_uap/gradcam.py).
 
 ---
 
@@ -103,7 +124,7 @@ selama training maupun pemilihan model.
 
 <sub>*Waktu inferensi diukur dengan batch 32 di CPU laptop dan bisa berbeda antarmesin.</sub>
 
-![Perbandingan](results/comparison.png)
+![Perbandingan](assets/comparison.png)
 
 #### F1-score per kelas
 
@@ -119,8 +140,8 @@ selama training maupun pemilihan model.
 
 | CNN Custom | MobileNetV2 |
 |---|---|
-| ![](results/cnn/training_curves.png) | ![](results/mobilenetv2/training_curves.png) |
-| ![](results/cnn/confusion_matrix.png) | ![](results/mobilenetv2/confusion_matrix.png) |
+| ![](assets/cnn/training_curves.png) | ![](assets/mobilenetv2/training_curves.png) |
+| ![](assets/cnn/confusion_matrix.png) | ![](assets/mobilenetv2/confusion_matrix.png) |
 
 ### 4.3 Analisis
 
@@ -150,7 +171,7 @@ selama training maupun pemilihan model.
    kasar (resolusi 5×5) dibanding CNN (20×20). Yang terpenting, kedua model fokus pada butir
    beras, bukan pada latar belakang, jadi model tidak "curang" memakai fitur yang tidak relevan.
 
-![Grad-CAM](results/gradcam_examples.png)
+![Grad-CAM](assets/gradcam_examples.png)
 
 > Pada contoh di atas, CNN salah memprediksi satu butir **Arborio** sebagai **Karacadag**
 > (93,8%) karena butirnya pendek dan membulat. MobileNetV2 memprediksinya dengan benar. Kasus
@@ -179,7 +200,7 @@ test tetap menjadi penilaian yang jujur.
   nol lebih sensitif terhadap inisialisasi dan *learning rate*, dan validasinya tetap fluktuatif.
   Karena itu konfigurasi D dipertahankan.
 
-Kurva dan metrik setiap run disimpan di [`results/tuning/`](results/tuning): `mobilenetv2_baseline_*` = Run A, `mobilenetv2_v1_*` = Run B, `mobilenetv2_v2_*` = Run C, `cnn_v1_*` = Run D, `cnn_v2_*` = Run E.
+Kurva dan metrik setiap run disimpan di [`assets/tuning/`](assets/tuning): `mobilenetv2_baseline_*` = Run A, `mobilenetv2_v1_*` = Run B, `mobilenetv2_v2_*` = Run C, `cnn_v1_*` = Run D, `cnn_v2_*` = Run E.
 
 ---
 
@@ -222,7 +243,7 @@ python -m venv .venv
 pip install -r requirements.txt scikit-learn kagglehub
 ```
 
-### c. Menjalankan web app (model sudah tersedia di folder `models/`)
+### c. Menjalankan web app (model sudah tersedia di folder `model/`)
 ```bash
 pdm run app          # atau: streamlit run app.py
 ```
@@ -252,23 +273,29 @@ pdm run gradcam
 
 ## 7. Struktur Repository
 ```
-├── app.py                    # Web app Streamlit
-├── source_code/
-│   └── UAP_Rice_Classification.ipynb  # Notebook: EDA, arsitektur, evaluasi, Grad-CAM, analisis kesalahan
-├── src/
-│   ├── prepare_data.py       # Subset berimbang + split train/val/test
-│   ├── train.py              # Arsitektur, training, evaluasi kedua model
-│   ├── evaluate.py           # Evaluasi ulang model final pada data test
-│   ├── compare.py            # Tabel & grafik perbandingan
-│   ├── gradcam.py            # Implementasi Grad-CAM
-│   └── gradcam_examples.py   # Grid contoh Grad-CAM untuk README
-├── models/                   # cnn.keras, mobilenetv2.keras
-├── results/                  # metrik, kurva training, confusion matrix, perbandingan
-├── samples/                  # contoh citra (data test) untuk demo
-├── tests/                    # Test otomatis (pytest): model, Grad-CAM, web app
-├── requirements.txt          # dependensi deploy
-├── pyproject.toml            # konfigurasi PDM + script
-└── pdm.lock                  # versi dependensi terkunci (PDM)
+├── .devcontainer/                  # Konfigurasi GitHub Codespaces / Dev Container
+├── .streamlit/config.toml          # Tema web app
+├── assets/                         # Hasil & gambar untuk README
+│   ├── cnn/, mobilenetv2/          #   metrik, kurva training, confusion matrix, report
+│   ├── tuning/                     #   hasil eksperimen hyperparameter tuning (Run A–E)
+│   ├── samples/                    #   contoh citra (data test) untuk demo web
+│   ├── comparison.png / .md        #   perbandingan kedua model
+│   └── gradcam_examples.png        #   contoh Grad-CAM
+├── model/                          # Model final: cnn.keras, mobilenetv2.keras
+├── source_code/                    # Kode eksperimen & training
+│   ├── UAP_Rice_Classification.ipynb  # Notebook: EDA, arsitektur, evaluasi, Grad-CAM, analisis kesalahan
+│   ├── prepare_data.py             #   subset berimbang + split train/val/test
+│   ├── train.py                    #   arsitektur, training, evaluasi kedua model
+│   ├── evaluate.py                 #   evaluasi ulang model final
+│   ├── compare.py                  #   tabel & grafik perbandingan
+│   └── gradcam_examples.py         #   grid contoh Grad-CAM
+├── src/streamlit_citra_uap/        # Modul yang dipakai web app
+│   └── gradcam.py                  #   implementasi Grad-CAM
+├── tests/                          # Test otomatis (pytest): model, Grad-CAM, web app
+├── app.py                          # Web app Streamlit
+├── requirements.txt                # Dependensi deploy (Streamlit Cloud)
+├── pyproject.toml                  # Konfigurasi PDM + script
+└── pdm.lock                        # Versi dependensi terkunci (PDM)
 ```
 
 ---

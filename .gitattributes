@@ -1,0 +1,9 @@
+# Normalisasi line ending untuk file teks
+* text=auto
+
+# File biner (jangan diubah git)
+*.keras binary
+*.h5 binary
+*.png binary
+*.jpg binary
+*.jpeg binary

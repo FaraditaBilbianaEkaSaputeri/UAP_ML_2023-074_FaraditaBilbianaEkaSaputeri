@@ -2,9 +2,9 @@
 Membandingkan hasil kedua model (CNN custom vs MobileNetV2).
 
 Pemakaian:
-    python src/compare.py
+    python source_code/compare.py
 Output:
-    results/comparison.md, results/comparison.png
+    assets/comparison.md, assets/comparison.png
 """
 import json
 from pathlib import Path
@@ -15,7 +15,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-RESULT_DIR = ROOT / "results"
+RESULT_DIR = ROOT / "assets"
 MODELS = {"cnn": "CNN Custom", "mobilenetv2": "MobileNetV2 (Transfer Learning)"}
 
 

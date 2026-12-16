@@ -5,12 +5,12 @@ Training & evaluasi 2 model deep learning untuk klasifikasi varietas beras.
   2. MobileNetV2 (transfer learning dari ImageNet + fine-tuning)
 
 Pemakaian:
-    python src/train.py --model cnn
-    python src/train.py --model mobilenetv2
+    python source_code/train.py --model cnn
+    python source_code/train.py --model mobilenetv2
 
 Output:
-    models/<nama>.keras
-    results/<nama>/metrics.json, history.json, classification_report.txt,
+    model/<nama>.keras
+    assets/<nama>/metrics.json, history.json, classification_report.txt,
                    confusion_matrix.png, training_curves.png
 """
 import argparse
@@ -28,8 +28,8 @@ from sklearn.metrics import (accuracy_score, classification_report, confusion_ma
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "data" / "processed"
-MODEL_DIR = ROOT / "models"
-RESULT_DIR = ROOT / "results"
+MODEL_DIR = ROOT / "model"
+RESULT_DIR = ROOT / "assets"
 IMG_SIZE = 160
 BATCH = 32
 SEED = 42

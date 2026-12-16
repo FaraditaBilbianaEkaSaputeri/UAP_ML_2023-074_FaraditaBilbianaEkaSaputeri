@@ -5,8 +5,8 @@ Berguna untuk memperbarui metrik/grafik dengan kondisi pengukuran yang sama
 (mis. waktu inferensi diukur setelah warm-up, pada mesin yang sedang idle).
 
 Pemakaian:
-    python src/evaluate.py                # kedua model
-    python src/evaluate.py --model cnn
+    python source_code/evaluate.py                # kedua model
+    python source_code/evaluate.py --model cnn
 """
 import argparse
 import json

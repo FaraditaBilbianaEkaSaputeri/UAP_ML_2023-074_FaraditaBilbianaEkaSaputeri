@@ -24,12 +24,12 @@ dev = ["pytest", "jupyter", "ipykernel"]
 distribution = false
 
 [tool.pdm.scripts]
-prepare = "python src/prepare_data.py --per-class 3000"
-train-cnn = "python src/train.py --model cnn --epochs 15 --lr 1e-3 --fill-mode reflect"
-train-mobilenet = "python src/train.py --model mobilenetv2 --epochs 8 --fine-tune-epochs 10 --fine-tune-layers 60 --fine-tune-lr 1e-4 --fill-mode constant"
-evaluate = "python src/evaluate.py"
-compare = "python src/compare.py"
-gradcam = "python src/gradcam_examples.py"
+prepare = "python source_code/prepare_data.py --per-class 3000"
+train-cnn = "python source_code/train.py --model cnn --epochs 15 --lr 1e-3 --fill-mode reflect"
+train-mobilenet = "python source_code/train.py --model mobilenetv2 --epochs 8 --fine-tune-epochs 10 --fine-tune-layers 60 --fine-tune-lr 1e-4 --fill-mode constant"
+evaluate = "python source_code/evaluate.py"
+compare = "python source_code/compare.py"
+gradcam = "python source_code/gradcam_examples.py"
 app = "streamlit run app.py"
 test = "python -m pytest -q tests"
 notebook = "jupyter notebook source_code/UAP_Rice_Classification.ipynb"

@@ -12,7 +12,7 @@ import tensorflow as tf
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / "src" / "streamlit_citra_uap"))
 from gradcam import TARGET_LAYERS, compute_gradcam, overlay_heatmap  # noqa: E402
 
 CLASSES = ["Arborio", "Basmati", "Ipsala", "Jasmine", "Karacadag"]
@@ -21,12 +21,12 @@ IMG_SIZE = 160
 
 @pytest.fixture(scope="module")
 def models():
-    return {k: tf.keras.models.load_model(ROOT / "models" / f"{k}.keras")
+    return {k: tf.keras.models.load_model(ROOT / "model" / f"{k}.keras")
             for k in ("cnn", "mobilenetv2")}
 
 
 def load_sample(name):
-    img = Image.open(ROOT / "samples" / f"{name}.jpg").convert("RGB")
+    img = Image.open(ROOT / "assets" / "samples" / f"{name}.jpg").convert("RGB")
     x = np.asarray(img.resize((IMG_SIZE, IMG_SIZE), Image.BILINEAR), dtype=np.float32)[None]
     return img, x
 

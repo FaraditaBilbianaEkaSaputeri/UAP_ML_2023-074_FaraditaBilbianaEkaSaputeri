@@ -6,7 +6,7 @@ di CPU, diambil subset acak berimbang sebanyak N citra per kelas, lalu dibagi
 menjadi train / validation / test (70 / 15 / 15) secara stratified.
 
 Pemakaian:
-    python src/prepare_data.py --per-class 3000
+    python source_code/prepare_data.py --per-class 3000
 """
 import argparse
 import random
@@ -16,7 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 RAW_DIR = ROOT / "data" / "raw"
 OUT_DIR = ROOT / "data" / "processed"
-SAMPLE_DIR = ROOT / "samples"
+SAMPLE_DIR = ROOT / "assets" / "samples"
 CLASSES = ["Arborio", "Basmati", "Ipsala", "Jasmine", "Karacadag"]
 
 
