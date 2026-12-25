@@ -214,7 +214,7 @@ berwarna, kartu dengan garis tebal, font Fredoka/Nunito, dan grafik interaktif P
 | Beranda | Ringkasan proyek, kartu kedua model beserta akurasinya, statistik dataset |
 | Klasifikasi Beras | Pilih contoh (atau acak), upload, atau foto kamera; pilih **MobileNetV2 / CNN Custom / Bandingkan keduanya**; grafik probabilitas; **Grad-CAM** (citra asli, heatmap, overlay) dengan transparansi yang dapat diatur; indikator kesepakatan model dan peringatan keyakinan < 60% |
 | Sortir Massal | Upload banyak citra atau pakai 10 contoh; tabel probabilitas, diagram donat distribusi, galeri hasil, unduh CSV |
-| Rapor Model | Metrik, kurva akurasi/loss interaktif, confusion matrix, classification report, grafik perbandingan, dan tabel eksperimen tuning Run A-E |
+| Evaluasi Model | Metrik, kurva akurasi/loss interaktif, confusion matrix, classification report, grafik perbandingan, dan tabel eksperimen tuning Run A-E |
 | Kenali Varietas | Kartu 5 varietas (asal, ciri, olahan) dan grafik rasio panjang/lebar butir |
 | Cara Kerja | Alur data sampai prediksi, preprocessing, dan langkah Grad-CAM |
 

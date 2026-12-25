@@ -392,7 +392,7 @@ def predict(key: str, img: Image.Image):
 # SIDEBAR MENU
 # ======================================================================
 P_HOME, P_PRED = ":material/space_dashboard: Beranda", ":material/center_focus_strong: Klasifikasi Beras"
-P_BATCH, P_EVAL = ":material/grid_view: Sortir Massal", ":material/monitoring: Rapor Model"
+P_BATCH, P_EVAL = ":material/grid_view: Sortir Massal", ":material/monitoring: Evaluasi Model"
 P_RICE, P_HOW = ":material/menu_book: Kenali Varietas", ":material/account_tree: Cara Kerja"
 PAGES = {
     P_HOME: ("RiceVision Lab", "Klasifikasi 5 varietas beras dari citra butir dengan CNN Custom dan MobileNetV2, "
@@ -401,7 +401,7 @@ PAGES = {
                                   "yang menjadi dasar keputusannya.", GOLD, ART_SCAN),
     P_BATCH: ("Sortir Massal", "Klasifikasi banyak citra sekaligus, lihat ringkasan distribusinya, dan unduh "
                                "hasilnya sebagai CSV.", FIELD, ART_BATCH),
-    P_EVAL: ("Rapor Model", "Akurasi, kurva training, confusion matrix, perbandingan, dan eksperimen tuning "
+    P_EVAL: ("Evaluasi Model", "Akurasi, kurva training, confusion matrix, perbandingan, dan eksperimen tuning "
                             "kedua model.", SAGE, ART_CHART),
     P_RICE: ("Kenali Varietas", "Asal, ciri butir, dan olahan khas dari 5 varietas beras dalam dataset.",
              STRAW, ART_BOOK),
@@ -411,7 +411,7 @@ PAGES = {
 
 
 # Link langsung ke menu, contoh: ?menu=klasifikasi
-PAGE_SLUGS = {"beranda": P_HOME, "klasifikasi": P_PRED, "sortir": P_BATCH, "rapor": P_EVAL,
+PAGE_SLUGS = {"beranda": P_HOME, "klasifikasi": P_PRED, "sortir": P_BATCH, "evaluasi": P_EVAL,
               "varietas": P_RICE, "cara-kerja": P_HOW}
 if "page" not in st.session_state and st.query_params.get("menu") in PAGE_SLUGS:
     st.session_state.page = PAGE_SLUGS[st.query_params.get("menu")]
@@ -633,7 +633,7 @@ if page == P_BATCH:
 
 
 # ======================================================================
-# RAPOR MODEL
+# EVALUASI MODEL
 # ======================================================================
 def curve(hist, keys, names, title, vline=None):
     fig = go.Figure()
@@ -676,7 +676,7 @@ TUNING = pd.DataFrame([
 ], columns=["Run", "Model", "Konfigurasi", "Val acc terbaik (%)", "Test acc (%)", "Status"])
 
 if page == P_EVAL:
-    which = st.segmented_control("Lihat rapor:", [R_CNN, R_MNV2, R_CMP, R_TUNE], default=R_MNV2) or R_MNV2
+    which = st.segmented_control("Lihat evaluasi:", [R_CNN, R_MNV2, R_CMP, R_TUNE], default=R_MNV2) or R_MNV2
 
     if which in (R_CNN, R_MNV2):
         k = "cnn" if which == R_CNN else "mobilenetv2"
