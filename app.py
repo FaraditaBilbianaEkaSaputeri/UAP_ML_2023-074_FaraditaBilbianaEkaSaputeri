@@ -36,13 +36,13 @@ st.set_page_config(page_title="RiceVision Lab", page_icon=":material/grain:", la
                    initial_sidebar_state="expanded")
 
 # ======================================================================
-# WARNA: palet ceria, warna polos (sama dengan dashboard Modul 6)
+# WARNA: tema pertanian (hijau daun, hijau sawah, kuning padi, coklat jerami)
 # ======================================================================
-INK, CREAM, SIDE = "#2b2d42", "#fffaf0", "#3b3486"
-PINK, YELLOW, TEAL, BLUE, PURPLE, ORANGE = "#ff6b9a", "#ffc93c", "#2ec4b6", "#4d96ff", "#9b6bff", "#ff8c42"
-SOFT = {PINK: "#ffe0ea", YELLOW: "#fff1c9", TEAL: "#d5f5f2", BLUE: "#dde9ff", PURPLE: "#ebe2ff", ORANGE: "#ffe6d3"}
-CLASS_COLOR = {"Arborio": PINK, "Basmati": YELLOW, "Ipsala": TEAL, "Jasmine": BLUE, "Karacadag": PURPLE}
-MODEL_COLOR = {"cnn": ORANGE, "mobilenetv2": TEAL}
+INK, CREAM, SIDE = "#1f3324", "#f6f2e4", "#2f5d3a"
+LEAF, GOLD, FIELD, SAGE, OLIVE, STRAW = "#8cc152", "#e3b448", "#4f9a5f", "#a3b18a", "#6b8f47", "#c49a6c"
+SOFT = {LEAF: "#e6f2d8", GOLD: "#f8ecc9", FIELD: "#dcefe0", SAGE: "#eaeee2", OLIVE: "#e3ebd6", STRAW: "#f1e6d8"}
+CLASS_COLOR = {"Arborio": STRAW, "Basmati": GOLD, "Ipsala": LEAF, "Jasmine": FIELD, "Karacadag": OLIVE}
+MODEL_COLOR = {"cnn": GOLD, "mobilenetv2": FIELD}
 
 RICE_INFO = {
     "Arborio": {"asal": "Italia (Lembah Po)",
@@ -88,16 +88,16 @@ def _grain(cx, cy, rx, ry, rot, fill="white"):
 ART_HOME = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 150">
 <rect x="14" y="22" width="96" height="110" rx="14" fill="white" {_S}/>
 {_grain(46, 60, 22, 10, -30)}{_grain(80, 92, 26, 8, 25)}{_grain(44, 106, 16, 11, 10)}
-<rect x="120" y="14" width="88" height="54" rx="14" fill="{YELLOW}" {_S}/>
-<polygon points="138,67 134,84 156,67" fill="{YELLOW}" {_S}/>
+<rect x="120" y="14" width="88" height="54" rx="14" fill="{GOLD}" {_S}/>
+<polygon points="138,67 134,84 156,67" fill="{GOLD}" {_S}/>
 <rect x="134" y="30" width="58" height="7" rx="3.5" fill="white"/>
 <rect x="134" y="45" width="38" height="7" rx="3.5" fill="white"/>
 <rect x="120" y="88" width="88" height="50" rx="10" fill="white" {_S}/>
-<rect x="132" y="114" width="12" height="16" fill="{PINK}" {_S}/>
-<rect x="150" y="104" width="12" height="26" fill="{TEAL}" {_S}/>
-<rect x="168" y="96" width="12" height="34" fill="{PURPLE}" {_S}/>
-<rect x="186" y="108" width="12" height="22" fill="{BLUE}" {_S}/>
-<circle cx="208" cy="78" r="4" fill="{TEAL}"/><circle cx="8" cy="14" r="4" fill="{PURPLE}"/>
+<rect x="132" y="114" width="12" height="16" fill="{LEAF}" {_S}/>
+<rect x="150" y="104" width="12" height="26" fill="{FIELD}" {_S}/>
+<rect x="168" y="96" width="12" height="34" fill="{OLIVE}" {_S}/>
+<rect x="186" y="108" width="12" height="22" fill="{SAGE}" {_S}/>
+<circle cx="208" cy="78" r="4" fill="{FIELD}"/><circle cx="8" cy="14" r="4" fill="{OLIVE}"/>
 </svg>"""
 
 ART_SCAN = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 150">
@@ -105,17 +105,17 @@ ART_SCAN = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 150">
 {_grain(74, 76, 40, 16, -28)}
 <circle cx="150" cy="70" r="40" fill="white" fill-opacity=".55" {_S}/>
 <line x1="178" y1="98" x2="206" y2="128" stroke="{INK}" stroke-width="10" stroke-linecap="round"/>
-<path d="M134 70 l10 10 l20 -20" fill="none" stroke="{TEAL}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="200" cy="20" r="6" fill="{PINK}" {_S}/><circle cx="20" cy="140" r="4" fill="{ORANGE}"/>
+<path d="M134 70 l10 10 l20 -20" fill="none" stroke="{FIELD}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="200" cy="20" r="6" fill="{LEAF}" {_S}/><circle cx="20" cy="140" r="4" fill="{STRAW}"/>
 </svg>"""
 
 ART_BATCH = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 150">
 <rect x="10" y="14" width="200" height="122" rx="14" fill="white" {_S}/>
-<rect x="24" y="28" width="52" height="42" rx="8" fill="{PINK}" {_S}/>{_grain(50, 49, 16, 7, -20)}
-<rect x="84" y="28" width="52" height="42" rx="8" fill="{YELLOW}" {_S}/>{_grain(110, 49, 20, 5, 15)}
-<rect x="144" y="28" width="52" height="42" rx="8" fill="{TEAL}" {_S}/>{_grain(170, 49, 18, 10, -10)}
-<rect x="24" y="80" width="52" height="42" rx="8" fill="{BLUE}" {_S}/>{_grain(50, 101, 18, 6, 30)}
-<rect x="84" y="80" width="52" height="42" rx="8" fill="{PURPLE}" {_S}/>{_grain(110, 101, 12, 9, 0)}
+<rect x="24" y="28" width="52" height="42" rx="8" fill="{LEAF}" {_S}/>{_grain(50, 49, 16, 7, -20)}
+<rect x="84" y="28" width="52" height="42" rx="8" fill="{GOLD}" {_S}/>{_grain(110, 49, 20, 5, 15)}
+<rect x="144" y="28" width="52" height="42" rx="8" fill="{FIELD}" {_S}/>{_grain(170, 49, 18, 10, -10)}
+<rect x="24" y="80" width="52" height="42" rx="8" fill="{SAGE}" {_S}/>{_grain(50, 101, 18, 6, 30)}
+<rect x="84" y="80" width="52" height="42" rx="8" fill="{OLIVE}" {_S}/>{_grain(110, 101, 12, 9, 0)}
 <rect x="144" y="80" width="52" height="42" rx="8" fill="white" stroke="{INK}" stroke-width="3" stroke-dasharray="6 5"/>
 <path d="M170 92 v18 M161 101 h18" stroke="{INK}" stroke-width="4" stroke-linecap="round"/>
 </svg>"""
@@ -123,51 +123,50 @@ ART_BATCH = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 150">
 ART_CHART = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 150">
 <rect x="14" y="14" width="150" height="112" rx="12" fill="white" {_S}/>
 <line x1="32" y1="106" x2="148" y2="106" {_S}/>
-<rect x="40" y="76" width="16" height="30" fill="{PINK}" {_S}/>
-<rect x="66" y="58" width="16" height="48" fill="{YELLOW}" {_S}/>
-<rect x="92" y="66" width="16" height="40" fill="{TEAL}" {_S}/>
-<rect x="118" y="38" width="16" height="68" fill="{PURPLE}" {_S}/>
-<polyline points="40,56 74,40 100,48 136,24" fill="none" stroke="{ORANGE}" stroke-width="4" stroke-linecap="round"/>
-<circle cx="40" cy="56" r="5" fill="{ORANGE}" {_S}/><circle cx="74" cy="40" r="5" fill="{ORANGE}" {_S}/>
-<circle cx="100" cy="48" r="5" fill="{ORANGE}" {_S}/><circle cx="136" cy="24" r="5" fill="{ORANGE}" {_S}/>
+<rect x="40" y="76" width="16" height="30" fill="{LEAF}" {_S}/>
+<rect x="66" y="58" width="16" height="48" fill="{GOLD}" {_S}/>
+<rect x="92" y="66" width="16" height="40" fill="{FIELD}" {_S}/>
+<rect x="118" y="38" width="16" height="68" fill="{OLIVE}" {_S}/>
+<polyline points="40,56 74,40 100,48 136,24" fill="none" stroke="{STRAW}" stroke-width="4" stroke-linecap="round"/>
+<circle cx="40" cy="56" r="5" fill="{STRAW}" {_S}/><circle cx="74" cy="40" r="5" fill="{STRAW}" {_S}/>
+<circle cx="100" cy="48" r="5" fill="{STRAW}" {_S}/><circle cx="136" cy="24" r="5" fill="{STRAW}" {_S}/>
 <circle cx="172" cy="104" r="26" fill="white" {_S}/>
 <line x1="191" y1="123" x2="208" y2="140" stroke="{INK}" stroke-width="8" stroke-linecap="round"/>
-<path d="M160 104 l8 8 l16 -16" fill="none" stroke="{TEAL}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M160 104 l8 8 l16 -16" fill="none" stroke="{FIELD}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>"""
 
 ART_BOOK = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 150">
 <path d="M20 30 Q60 18 108 34 L108 134 Q60 118 20 130 Z" fill="white" {_S}/>
-<path d="M200 30 Q160 18 108 34 L108 134 Q160 118 200 130 Z" fill="{YELLOW}" {_S}/>
+<path d="M200 30 Q160 18 108 34 L108 134 Q160 118 200 130 Z" fill="{GOLD}" {_S}/>
 {_grain(64, 66, 22, 9, -25)}{_grain(60, 100, 14, 10, 10)}
 <rect x="128" y="56" width="54" height="7" rx="3.5" fill="white"/>
 <rect x="128" y="74" width="40" height="7" rx="3.5" fill="white"/>
 <rect x="128" y="92" width="48" height="7" rx="3.5" fill="white"/>
-<circle cx="206" cy="16" r="5" fill="{PINK}" {_S}/><circle cx="12" cy="16" r="4" fill="{TEAL}"/>
+<circle cx="206" cy="16" r="5" fill="{LEAF}" {_S}/><circle cx="12" cy="16" r="4" fill="{FIELD}"/>
 </svg>"""
 
 ART_FLOW = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 150">
-<rect x="10" y="20" width="58" height="44" rx="10" fill="{PINK}" {_S}/>
+<rect x="10" y="20" width="58" height="44" rx="10" fill="{LEAF}" {_S}/>
 {_grain(39, 42, 16, 7, -20)}
 <path d="M70 42 L92 42" {_S} fill="none"/><polygon points="90,35 100,42 90,49" fill="{INK}"/>
-<circle cx="130" cy="42" r="26" fill="{YELLOW}" {_S}/>
+<circle cx="130" cy="42" r="26" fill="{GOLD}" {_S}/>
 <circle cx="130" cy="42" r="9" fill="white" {_S}/>
 <path d="M130 10 v8 M130 66 v8 M98 42 h8 M154 42 h8" {_S}/>
 <path d="M130 76 L130 92" {_S} fill="none"/><polygon points="123,90 130,100 137,90" fill="{INK}"/>
-<rect x="92" y="102" width="76" height="40" rx="10" fill="{TEAL}" {_S}/>
+<rect x="92" y="102" width="76" height="40" rx="10" fill="{FIELD}" {_S}/>
 <path d="M108 122 l8 8 l16 -16" fill="none" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="176" y="20" width="36" height="36" rx="8" fill="{BLUE}" {_S}/>
-<rect x="18" y="96" width="44" height="44" rx="22" fill="{ORANGE}" {_S}/>
+<rect x="176" y="20" width="36" height="36" rx="8" fill="{SAGE}" {_S}/>
+<rect x="18" y="96" width="44" height="44" rx="22" fill="{STRAW}" {_S}/>
 </svg>"""
 
 BG_PATTERN = uri_svg(f"""<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220" viewBox="0 0 220 220">
-<g fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".22">
-<ellipse cx="34" cy="34" rx="14" ry="6" transform="rotate(-25 34 34)" stroke="{PINK}"/>
-<polygon points="150,20 164,44 136,44" stroke="{TEAL}"/>
-<path d="M80 110 q10 -12 20 0 t20 0" stroke="{ORANGE}"/>
-<path d="M186 120 v18 M177 129 h18" stroke="{BLUE}"/>
-<ellipse cx="50" cy="178" rx="12" ry="5" transform="rotate(30 50 178)" stroke="{PURPLE}"/>
-<circle cx="160" cy="190" r="5" stroke="{YELLOW}"/>
-<path d="M100 40 l5 5 m0 -5 l-5 5" stroke="{PINK}"/>
+<g fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity=".28">
+<path d="M28 52 Q30 26 52 18 Q50 44 28 52 Z M28 52 L46 26" stroke="{FIELD}"/>
+<ellipse cx="150" cy="34" rx="12" ry="5" transform="rotate(-30 150 34)" stroke="{GOLD}"/>
+<path d="M96 120 v-34 M96 96 q-10 -4 -12 -14 M96 104 q10 -4 12 -14 M96 112 q-10 -4 -12 -14" stroke="{OLIVE}"/>
+<path d="M176 128 Q178 104 198 96 Q196 120 176 128 Z" stroke="{LEAF}"/>
+<ellipse cx="50" cy="180" rx="11" ry="5" transform="rotate(25 50 180)" stroke="{STRAW}"/>
+<circle cx="160" cy="190" r="4" stroke="{GOLD}"/>
 </g></svg>""")
 
 
@@ -212,7 +211,7 @@ h1, h2, h3, h4 { font-family: 'Fredoka', 'Nunito', sans-serif !important; letter
 [data-testid="stSidebar"] * { color: white; }
 .side-logo { display: flex; align-items: center; gap: 12px; padding: 4px 2px 16px 2px;
   border-bottom: 2px dashed rgba(255,255,255,.4); margin-bottom: 14px; }
-.side-logo .ball { width: 52px; height: 52px; border-radius: 16px; background: %YELLOW%; display: flex;
+.side-logo .ball { width: 52px; height: 52px; border-radius: 16px; background: %GOLD%; display: flex;
   align-items: center; justify-content: center; border: 2px solid %INK%; box-shadow: 3px 3px 0 %INK%;
   transform: rotate(-6deg); }
 .side-logo .ball .msr { color: %INK% !important; font-size: 2rem; }
@@ -234,12 +233,12 @@ h1, h2, h3, h4 { font-family: 'Fredoka', 'Nunito', sans-serif !important; letter
   font-size: 1.05rem; margin: 0; }
 [data-testid="stSidebar"] [data-testid="stRadioOption"][data-selected="true"] { border-color: %INK%; box-shadow: 3px 3px 0 %INK%; }
 [data-testid="stSidebar"] [data-testid="stRadioOption"][data-selected="true"] * { color: %INK% !important; }
-[data-testid="stSidebar"] [data-testid="stRadioOption"]:nth-child(1)[data-selected="true"] { background: %PINK%; }
-[data-testid="stSidebar"] [data-testid="stRadioOption"]:nth-child(2)[data-selected="true"] { background: %YELLOW%; }
-[data-testid="stSidebar"] [data-testid="stRadioOption"]:nth-child(3)[data-selected="true"] { background: %TEAL%; }
-[data-testid="stSidebar"] [data-testid="stRadioOption"]:nth-child(4)[data-selected="true"] { background: %BLUE%; }
-[data-testid="stSidebar"] [data-testid="stRadioOption"]:nth-child(5)[data-selected="true"] { background: %ORANGE%; }
-[data-testid="stSidebar"] [data-testid="stRadioOption"]:nth-child(6)[data-selected="true"] { background: %PURPLE%; }
+[data-testid="stSidebar"] [data-testid="stRadioOption"]:nth-child(1)[data-selected="true"] { background: %LEAF%; }
+[data-testid="stSidebar"] [data-testid="stRadioOption"]:nth-child(2)[data-selected="true"] { background: %GOLD%; }
+[data-testid="stSidebar"] [data-testid="stRadioOption"]:nth-child(3)[data-selected="true"] { background: %FIELD%; }
+[data-testid="stSidebar"] [data-testid="stRadioOption"]:nth-child(4)[data-selected="true"] { background: %SAGE%; }
+[data-testid="stSidebar"] [data-testid="stRadioOption"]:nth-child(5)[data-selected="true"] { background: %STRAW%; }
+[data-testid="stSidebar"] [data-testid="stRadioOption"]:nth-child(6)[data-selected="true"] { background: %OLIVE%; }
 .side-status { border-radius: 16px; padding: 10px 14px; font-size: .93rem; border: 2px solid rgba(255,255,255,.3); }
 .side-status div { display: flex; justify-content: space-between; align-items: center; padding: 4px 0; }
 .dot { display: inline-block; width: 11px; height: 11px; border-radius: 4px; margin-right: 8px; border: 1.5px solid %INK%; }
@@ -307,17 +306,17 @@ h1, h2, h3, h4 { font-family: 'Fredoka', 'Nunito', sans-serif !important; letter
   box-shadow: 5px 5px 0 %INK%; color: %INK%; border-color: %INK%; background: var(--acc); }
 .stButton > button:active, .stDownloadButton > button:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 %INK%; }
 [data-testid="stMetric"] { background: white; border-radius: 18px; padding: 12px 16px; border: 2.5px solid %INK%; }
-[data-testid="stColumn"]:nth-child(1) [data-testid="stMetric"] { box-shadow: 5px 5px 0 %PINK%; }
-[data-testid="stColumn"]:nth-child(2) [data-testid="stMetric"] { box-shadow: 5px 5px 0 %TEAL%; }
-[data-testid="stColumn"]:nth-child(3) [data-testid="stMetric"] { box-shadow: 5px 5px 0 %YELLOW%; }
-[data-testid="stColumn"]:nth-child(4) [data-testid="stMetric"] { box-shadow: 5px 5px 0 %PURPLE%; }
+[data-testid="stColumn"]:nth-child(1) [data-testid="stMetric"] { box-shadow: 5px 5px 0 %LEAF%; }
+[data-testid="stColumn"]:nth-child(2) [data-testid="stMetric"] { box-shadow: 5px 5px 0 %FIELD%; }
+[data-testid="stColumn"]:nth-child(3) [data-testid="stMetric"] { box-shadow: 5px 5px 0 %GOLD%; }
+[data-testid="stColumn"]:nth-child(4) [data-testid="stMetric"] { box-shadow: 5px 5px 0 %OLIVE%; }
 [data-testid="stMetricValue"] { color: %INK%; font-family: 'Fredoka'; }
 [data-testid="stFileUploaderDropzone"] { border-radius: 18px; border: 2px dashed %INK%; background: white; }
 [data-testid="stImage"] img { border-radius: 14px; border: 2.5px solid %INK%; }
 </style>
 """
-for k, v in dict(INK=INK, CREAM=CREAM, SIDE=SIDE, PINK=PINK, YELLOW=YELLOW, TEAL=TEAL, BLUE=BLUE,
-                 PURPLE=PURPLE, ORANGE=ORANGE, BG=BG_PATTERN).items():
+for k, v in dict(INK=INK, CREAM=CREAM, SIDE=SIDE, LEAF=LEAF, GOLD=GOLD, FIELD=FIELD, SAGE=SAGE,
+                 OLIVE=OLIVE, STRAW=STRAW, BG=BG_PATTERN).items():
     CSS = CSS.replace(f"%{k}%", v)
 st.markdown(CSS, unsafe_allow_html=True)
 
@@ -397,17 +396,17 @@ P_BATCH, P_EVAL = ":material/grid_view: Sortir Massal", ":material/monitoring: R
 P_RICE, P_HOW = ":material/menu_book: Kenali Varietas", ":material/account_tree: Cara Kerja"
 PAGES = {
     P_HOME: ("RiceVision Lab", "Klasifikasi 5 varietas beras dari citra butir dengan CNN Custom dan MobileNetV2, "
-                               "lengkap dengan penjelasan visual Grad-CAM.", PINK, "GRAINS"),
+                               "lengkap dengan penjelasan visual Grad-CAM.", LEAF, "GRAINS"),
     P_PRED: ("Klasifikasi Beras", "Pilih atau unggah citra satu butir beras, lalu lihat tebakan model dan area "
-                                  "yang menjadi dasar keputusannya.", YELLOW, ART_SCAN),
+                                  "yang menjadi dasar keputusannya.", GOLD, ART_SCAN),
     P_BATCH: ("Sortir Massal", "Klasifikasi banyak citra sekaligus, lihat ringkasan distribusinya, dan unduh "
-                               "hasilnya sebagai CSV.", TEAL, ART_BATCH),
+                               "hasilnya sebagai CSV.", FIELD, ART_BATCH),
     P_EVAL: ("Rapor Model", "Akurasi, kurva training, confusion matrix, perbandingan, dan eksperimen tuning "
-                            "kedua model.", BLUE, ART_CHART),
+                            "kedua model.", SAGE, ART_CHART),
     P_RICE: ("Kenali Varietas", "Asal, ciri butir, dan olahan khas dari 5 varietas beras dalam dataset.",
-             ORANGE, ART_BOOK),
+             STRAW, ART_BOOK),
     P_HOW: ("Cara Kerja", "Alur data, preprocessing, model, Grad-CAM, sampai prediksi di balik dashboard ini.",
-            PURPLE, ART_FLOW),
+            OLIVE, ART_FLOW),
 }
 
 
@@ -430,8 +429,8 @@ with st.sidebar:
     page = st.radio("Menu", list(PAGES), label_visibility="collapsed", key="page")
     st.markdown('<div class="side-label" style="margin-top:20px">AKURASI TEST</div>', unsafe_allow_html=True)
     st.markdown(html(f"""<div class="side-status">
-        <div><span><i class="dot" style="background:{ORANGE}"></i>CNN Custom</span><b>{_acc('cnn')}</b></div>
-        <div><span><i class="dot" style="background:{TEAL}"></i>MobileNetV2</span><b>{_acc('mobilenetv2')}</b></div></div>
+        <div><span><i class="dot" style="background:{STRAW}"></i>CNN Custom</span><b>{_acc('cnn')}</b></div>
+        <div><span><i class="dot" style="background:{FIELD}"></i>MobileNetV2</span><b>{_acc('mobilenetv2')}</b></div></div>
         <div class="side-foot">UAP Machine Learning 2026<br>Laboratorium Informatika UMM</div>"""),
                 unsafe_allow_html=True)
 
@@ -459,34 +458,34 @@ def home_card(top_html, color, title, body, min_h=430):
 if page == P_HOME:
     c1, c2, c3 = st.columns(3)
     with c1:
-        home_card(f'<img class="art" src="{uri_svg(ART_SCAN)}">', YELLOW, "Klasifikasi Beras",
+        home_card(f'<img class="art" src="{uri_svg(ART_SCAN)}">', GOLD, "Klasifikasi Beras",
                   f"""<p>Unggah citra satu butir beras, lalu model menebak varietasnya:
                   <b>Arborio, Basmati, Ipsala, Jasmine, atau Karacadag</b>.</p>
-                  {chip('Citra', YELLOW)}{chip('Grad-CAM', PINK)}
-                  <div class="stat" style="color:{ORANGE}">5 kelas</div><small>varietas beras</small>""")
+                  {chip('Citra', GOLD)}{chip('Grad-CAM', LEAF)}
+                  <div class="stat" style="color:{STRAW}">5 kelas</div><small>varietas beras</small>""")
     with c2:
         m = METRICS.get("cnn")
-        home_card(f'<img class="art" src="{uri_svg(ART_CHART)}">', ORANGE, "CNN Custom",
+        home_card(f'<img class="art" src="{uri_svg(ART_CHART)}">', STRAW, "CNN Custom",
                   f"""<p>CNN <b>dibangun dari nol</b>: 4 blok Conv-BatchNorm-ReLU, hanya
                   <b>0,42 juta parameter</b>. Ringan dan cepat.</p>
-                  {chip('From scratch', ORANGE)}{chip('TensorFlow', YELLOW)}
-                  <div class="stat" style="color:{ORANGE}">{f"{m['accuracy']:.2%}" if m else "-"}</div>
+                  {chip('From scratch', STRAW)}{chip('TensorFlow', GOLD)}
+                  <div class="stat" style="color:{STRAW}">{f"{m['accuracy']:.2%}" if m else "-"}</div>
                   <small>akurasi data test</small>""")
     with c3:
         m = METRICS.get("mobilenetv2")
-        home_card(f'<img class="art" src="{uri_svg(ART_FLOW)}">', TEAL, "MobileNetV2",
+        home_card(f'<img class="art" src="{uri_svg(ART_FLOW)}">', FIELD, "MobileNetV2",
                   f"""<p><b>Transfer learning</b> dari ImageNet lalu <b>fine-tuning</b> 60 layer teratas.
                   Model paling akurat di proyek ini.</p>
-                  {chip('Transfer learning', TEAL)}{chip('Fine-tuning', BLUE)}
-                  <div class="stat" style="color:{TEAL}">{f"{m['accuracy']:.2%}" if m else "-"}</div>
+                  {chip('Transfer learning', FIELD)}{chip('Fine-tuning', SAGE)}
+                  <div class="stat" style="color:{FIELD}">{f"{m['accuracy']:.2%}" if m else "-"}</div>
                   <small>akurasi data test</small>""")
 
     st.write("")
     section("dataset", "Isi datanya")
-    tiles = [("image", "15.000", "citra dipakai (dari 75.000)", YELLOW),
-             ("category", "5", "varietas beras", PINK),
-             ("splitscreen", "70/15/15", "train / val / test", TEAL),
-             ("model_training", "2", "model deep learning", PURPLE)]
+    tiles = [("image", "15.000", "citra dipakai (dari 75.000)", GOLD),
+             ("category", "5", "varietas beras", LEAF),
+             ("splitscreen", "70/15/15", "train / val / test", FIELD),
+             ("model_training", "2", "model deep learning", OLIVE)]
     for col, (ic, num, lab, color) in zip(st.columns(4), tiles):
         col.markdown(html(f"""<div class="tile" style="box-shadow:4px 4px 0 {color}">
             <div class="ic" style="background:{color}">{icon(ic)}</div>
@@ -552,10 +551,10 @@ if page == P_PRED:
             preds = {k: CLASSES[int(np.argmax(outs[k][0]))] for k in keys}
             if len(keys) == 2:
                 if preds["cnn"] == preds["mobilenetv2"]:
-                    st.markdown(f'<div class="verdict" style="background:{TEAL}">{icon("handshake")} '
+                    st.markdown(f'<div class="verdict" style="background:{FIELD}">{icon("handshake")} '
                                 f'Kedua model sepakat: <b>{preds["cnn"]}</b></div>', unsafe_allow_html=True)
                 else:
-                    st.markdown(f'<div class="verdict" style="background:{PINK}">{icon("compare_arrows")} '
+                    st.markdown(f'<div class="verdict" style="background:{LEAF}">{icon("compare_arrows")} '
                                 f'Model berbeda pendapat: CNN <b>{preds["cnn"]}</b> vs MobileNetV2 '
                                 f'<b>{preds["mobilenetv2"]}</b></div>', unsafe_allow_html=True)
             if true_label:
@@ -638,7 +637,7 @@ if page == P_BATCH:
 # ======================================================================
 def curve(hist, keys, names, title, vline=None):
     fig = go.Figure()
-    colors = [PINK, BLUE, TEAL, ORANGE]
+    colors = [FIELD, GOLD, OLIVE, STRAW]
     for i, (k, n) in enumerate(zip(keys, names)):
         fig.add_trace(go.Scatter(y=hist[k], x=list(range(1, len(hist[k]) + 1)), name=n, mode="lines+markers",
                                  line=dict(color=colors[i % 4], width=3),
@@ -741,7 +740,7 @@ if page == P_EVAL:
         st.dataframe(TUNING, width="stretch", hide_index=True)
         fig = go.Figure(go.Bar(
             x=[f"Run {r}" for r in TUNING.Run], y=TUNING["Test acc (%)"],
-            marker=dict(color=[TEAL if s == "final" else SOFT[BLUE] for s in TUNING.Status],
+            marker=dict(color=[FIELD if s == "final" else SOFT[SAGE] for s in TUNING.Status],
                         line=dict(color=INK, width=2)),
             text=[f"{v:.2f}%" for v in TUNING["Test acc (%)"]], textposition="outside",
             textfont=dict(family="Fredoka", color=INK)))
@@ -794,14 +793,14 @@ if page == P_RICE:
 # CARA KERJA
 # ======================================================================
 if page == P_HOW:
-    steps = [("1", "Data", PINK, "<p><b>Rice Image Dataset</b> (Kaggle): 15.000 citra dari 75.000, 3.000 per "
+    steps = [("1", "Data", LEAF, "<p><b>Rice Image Dataset</b> (Kaggle): 15.000 citra dari 75.000, 3.000 per "
                                  "kelas, dibagi 70/15/15.</p>"),
-             ("2", "Training", YELLOW, "<p><code>source_code/train.py</code> melatih <b>CNN Custom</b> dan "
+             ("2", "Training", GOLD, "<p><code>source_code/train.py</code> melatih <b>CNN Custom</b> dan "
                                        "<b>MobileNetV2</b> dengan augmentasi flip, rotasi, zoom, lalu menyimpan "
                                        "model ke <code>model/</code>.</p>"),
-             ("3", "Load", TEAL, "<p>Dashboard memuat model dengan <code>@st.cache_resource</code>, sekali saja "
+             ("3", "Load", FIELD, "<p>Dashboard memuat model dengan <code>@st.cache_resource</code>, sekali saja "
                                  "saat pertama dipakai, tanpa training ulang.</p>"),
-             ("4", "Prediksi + XAI", BLUE, "<p>Citra di-resize ke 160x160, model memberi probabilitas 5 kelas, "
+             ("4", "Prediksi + XAI", SAGE, "<p>Citra di-resize ke 160x160, model memberi probabilitas 5 kelas, "
                                            "lalu <b>Grad-CAM</b> menunjukkan area yang menjadi dasar keputusan.</p>")]
     for col, (n, title, color, body) in zip(st.columns(4), steps):
         col.markdown(html(f"""<div class="card" style="min-height:250px; box-shadow:6px 6px 0 {color}">
