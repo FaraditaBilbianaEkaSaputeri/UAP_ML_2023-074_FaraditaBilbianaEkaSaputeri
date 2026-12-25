@@ -64,9 +64,16 @@ def test_sample_accuracy(models, key):
 
 
 def test_streamlit_app_runs():
+    """Semua menu dashboard terbuka tanpa error, termasuk mode bandingkan dan sortir massal."""
     from streamlit.testing.v1 import AppTest
     at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=240)
     at.run()
     assert not at.exception
-    at.sidebar.radio[0].set_value("Bandingkan keduanya").run()
+    menu = at.sidebar.radio[0]
+    for option in menu.options:
+        at.sidebar.radio[0].set_value(option).run()
+        assert not at.exception, option
+    pred = next(o for o in menu.options if "Klasifikasi" in o)
+    at.sidebar.radio[0].set_value(pred).run()
+    at.button_group[0].set_value("Bandingkan keduanya").run()
     assert not at.exception

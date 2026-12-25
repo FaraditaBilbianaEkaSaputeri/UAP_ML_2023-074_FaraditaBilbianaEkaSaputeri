@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🌾 RiceVision
+# RiceVision
 ### Deep Learning-Based Rice Variety Classification
 
 **Klasifikasi Varietas Beras (Arborio, Basmati, Ipsala, Jasmine, Karacadag)
@@ -24,7 +24,7 @@ Menggunakan CNN dan MobileNetV2 dengan Visualisasi Grad-CAM**
 > **UAP Machine Learning 2026 — Laboratorium Informatika Universitas Muhammadiyah Malang**
 > Tema: **Agriculture** · Jenis data: **Image Data**
 
-🔗 **Live Demo:** _LINK_STREAMLIT_ (isi setelah deploy)
+**Live Demo:** _LINK_STREAMLIT_ (isi setelah deploy)
 
 ---
 
@@ -186,8 +186,8 @@ test tetap menjadi penilaian yang jujur.
 |---|---|---|---|---|
 | A | MobileNetV2 | FT 30 layer teratas, lr 1e-5, 5 epoch, augmentasi `reflect` | 96,71% | 95,96% |
 | B | MobileNetV2 | FT **60 layer**, lr **1e-4**, 10 epoch, augmentasi `reflect` | 98,76% | 98,62% |
-| **C ✅** | MobileNetV2 | seperti B + augmentasi `fill_mode=constant` (latar hitam) | **98,89%** | **99,11%** |
-| **D ✅** | CNN Custom | lr 1e-3, augmentasi `reflect` | **98,98%** | **98,89%** |
+| **C (final)** | MobileNetV2 | seperti B + augmentasi `fill_mode=constant` (latar hitam) | **98,89%** | **99,11%** |
+| **D (final)** | CNN Custom | lr 1e-3, augmentasi `reflect` | **98,98%** | **98,89%** |
 | E | CNN Custom | lr 5e-4, augmentasi `fill_mode=constant` | 98,18% | 97,91% |
 
 **Temuan:**
@@ -204,17 +204,19 @@ Kurva dan metrik setiap run disimpan di [`assets/tuning/`](assets/tuning): `mobi
 
 ---
 
-## 5. Fitur Web App
+## 5. Fitur Web App (RiceVision Lab)
 
-| Fitur | Keterangan |
+Dashboard memakai gaya visual yang sama dengan dashboard Modul 6: latar krem berpola, sidebar menu
+berwarna, kartu dengan garis tebal, font Fredoka/Nunito, dan grafik interaktif Plotly.
+
+| Menu | Isi |
 |---|---|
-| 🔍 Prediksi tunggal | Unggah citra atau pilih contoh dari data test |
-| ⚖️ Mode bandingkan | Prediksi CNN & MobileNetV2 berdampingan + indikator apakah keduanya sepakat |
-| 🔥 Grad-CAM | Citra asli, heatmap, dan overlay; transparansi dapat diatur |
-| 📊 Probabilitas | Grafik probabilitas tiap kelas + peringatan bila keyakinan < 60% |
-| 📦 Prediksi batch | Unggah banyak citra sekaligus, grafik distribusi, unduh hasil CSV |
-| 📈 Dashboard performa | Metrik, kurva training, confusion matrix, classification report |
-| 🌾 Info varietas | Asal, ciri butir, dan olahan khas tiap varietas |
+| Beranda | Ringkasan proyek, kartu kedua model beserta akurasinya, statistik dataset |
+| Klasifikasi Beras | Pilih contoh (atau acak), upload, atau foto kamera; pilih **MobileNetV2 / CNN Custom / Bandingkan keduanya**; grafik probabilitas; **Grad-CAM** (citra asli, heatmap, overlay) dengan transparansi yang dapat diatur; indikator kesepakatan model dan peringatan keyakinan < 60% |
+| Sortir Massal | Upload banyak citra atau pakai 10 contoh; tabel probabilitas, diagram donat distribusi, galeri hasil, unduh CSV |
+| Rapor Model | Metrik, kurva akurasi/loss interaktif, confusion matrix, classification report, grafik perbandingan, dan tabel eksperimen tuning Run A-E |
+| Kenali Varietas | Kartu 5 varietas (asal, ciri, olahan) dan grafik rasio panjang/lebar butir |
+| Cara Kerja | Alur data sampai prediksi, preprocessing, dan langkah Grad-CAM |
 
 ---
 
@@ -301,4 +303,4 @@ pdm run gradcam
 ---
 
 ## 8. Link Live Demo
-🔗 _LINK_STREAMLIT_
+_LINK_STREAMLIT_

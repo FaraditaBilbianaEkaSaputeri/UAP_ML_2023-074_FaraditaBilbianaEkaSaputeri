@@ -1,0 +1,91 @@
+{
+  "classes": [
+    "Arborio",
+    "Basmati",
+    "Ipsala",
+    "Jasmine",
+    "Karacadag"
+  ],
+  "confusion_matrix": [
+    [
+      447,
+      0,
+      0,
+      0,
+      3
+    ],
+    [
+      0,
+      444,
+      0,
+      6,
+      0
+    ],
+    [
+      0,
+      0,
+      450,
+      0,
+      0
+    ],
+    [
+      9,
+      0,
+      0,
+      441,
+      0
+    ],
+    [
+      2,
+      0,
+      0,
+      0,
+      448
+    ]
+  ],
+  "report": {
+    "Arborio": {
+      "precision": 0.9759825327510917,
+      "recall": 0.9933333333333333,
+      "f1-score": 0.9845814977973568,
+      "support": 450.0
+    },
+    "Basmati": {
+      "precision": 1.0,
+      "recall": 0.9866666666666667,
+      "f1-score": 0.9932885906040269,
+      "support": 450.0
+    },
+    "Ipsala": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 450.0
+    },
+    "Jasmine": {
+      "precision": 0.9865771812080537,
+      "recall": 0.98,
+      "f1-score": 0.9832775919732442,
+      "support": 450.0
+    },
+    "Karacadag": {
+      "precision": 0.9933481152993349,
+      "recall": 0.9955555555555555,
+      "f1-score": 0.9944506104328524,
+      "support": 450.0
+    },
+    "accuracy": 0.9911111111111112,
+    "macro avg": {
+      "precision": 0.991181565851696,
+      "recall": 0.9911111111111112,
+      "f1-score": 0.991119658161496,
+      "support": 2250.0
+    },
+    "weighted avg": {
+      "precision": 0.991181565851696,
+      "recall": 0.9911111111111112,
+      "f1-score": 0.9911196581614959,
+      "support": 2250.0
+    }
+  }
+}

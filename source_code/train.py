@@ -173,6 +173,14 @@ def train(model_name: str, epochs: int, fine_tune_epochs: int,
 
 
 # ----------------------------------------------------------------------------- evaluation
+def save_eval_details(y_true, y_pred, out_dir):
+    """Simpan confusion matrix & classification report (format JSON) untuk dashboard."""
+    rep = classification_report(y_true, y_pred, target_names=CLASSES, digits=4, output_dict=True)
+    cm = confusion_matrix(y_true, y_pred).tolist()
+    (out_dir / "evaluation.json").write_text(json.dumps(
+        {"classes": CLASSES, "confusion_matrix": cm, "report": rep}, indent=2))
+
+
 def evaluate(model, model_name, test_ds, history, fine_tune_start, train_time, model_path, out_dir):
     y_true = np.concatenate([np.argmax(y, axis=1) for _, y in test_ds])
     model.predict(next(iter(test_ds))[0], verbose=0)  # warm-up agar waktu inferensi adil
@@ -204,6 +212,7 @@ def evaluate(model, model_name, test_ds, history, fine_tune_start, train_time, m
     (out_dir / "metrics.json").write_text(json.dumps(metrics, indent=2))
     (out_dir / "history.json").write_text(json.dumps(history, indent=2))
     (out_dir / "classification_report.txt").write_text(report)
+    save_eval_details(y_true, y_pred, out_dir)
 
     # Confusion matrix
     cm = confusion_matrix(y_true, y_pred)
