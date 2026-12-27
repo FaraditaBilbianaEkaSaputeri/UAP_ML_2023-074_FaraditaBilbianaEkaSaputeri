@@ -1,0 +1,44 @@
+{
+  "model": "cnn",
+  "test_samples": 2250,
+  "errors": 25,
+  "mean_conf_correct": 0.9763311147689819,
+  "mean_conf_wrong": 0.6683623790740967,
+  "error_by_confidence": {
+    "rendah (< 0,6)": 9,
+    "sedang (0,6 - 0,8)": 11,
+    "tinggi (>= 0,8)": 5
+  },
+  "top_confusions": [
+    {
+      "true": "Arborio",
+      "pred": "Jasmine",
+      "count": 11,
+      "mean_conf": 0.6451840400695801
+    },
+    {
+      "true": "Arborio",
+      "pred": "Karacadag",
+      "count": 6,
+      "mean_conf": 0.6761758327484131
+    },
+    {
+      "true": "Jasmine",
+      "pred": "Basmati",
+      "count": 6,
+      "mean_conf": 0.719480037689209
+    },
+    {
+      "true": "Arborio",
+      "pred": "Ipsala",
+      "count": 1,
+      "mean_conf": 0.6217039823532104
+    },
+    {
+      "true": "Karacadag",
+      "pred": "Jasmine",
+      "count": 1,
+      "mean_conf": 0.6163947582244873
+    }
+  ]
+}

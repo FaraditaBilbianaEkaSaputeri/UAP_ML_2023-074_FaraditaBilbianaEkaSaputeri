@@ -1,0 +1,38 @@
+{
+  "model": "mobilenetv2",
+  "test_samples": 2250,
+  "errors": 20,
+  "mean_conf_correct": 0.9928783178329468,
+  "mean_conf_wrong": 0.8077954053878784,
+  "error_by_confidence": {
+    "rendah (< 0,6)": 3,
+    "sedang (0,6 - 0,8)": 7,
+    "tinggi (>= 0,8)": 10
+  },
+  "top_confusions": [
+    {
+      "true": "Jasmine",
+      "pred": "Arborio",
+      "count": 9,
+      "mean_conf": 0.7674620747566223
+    },
+    {
+      "true": "Basmati",
+      "pred": "Jasmine",
+      "count": 6,
+      "mean_conf": 0.8414390087127686
+    },
+    {
+      "true": "Arborio",
+      "pred": "Karacadag",
+      "count": 3,
+      "mean_conf": 0.8202655911445618
+    },
+    {
+      "true": "Karacadag",
+      "pred": "Arborio",
+      "count": 2,
+      "mean_conf": 0.8696591854095459
+    }
+  ]
+}
